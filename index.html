@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Determinants of Demand – Class 11 Economics</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #fdfaf4;
+    --gold: #c9993a;
+    --red: #c0392b;
+    --green: #1e7a4e;
+    --blue: #1a5276;
+    --purple: #6a0dad;
+    --accent: #e8d5a3;
+    --light: #f5f0e8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Sans 3', sans-serif;
+    line-height: 1.7;
+  }
+
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 48px 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(201,153,58,0.13);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30%;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(106,13,173,0.08);
+  }
+  header .tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  header h1 span { color: var(--gold); }
+  header p {
+    margin-top: 12px;
+    font-size: 15px;
+    opacity: 0.72;
+    max-width: 560px;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 18px 40px;
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav a {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.18);
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .nav a:hover, .nav a.active {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+
+  main { max-width: 920px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .section { margin-bottom: 60px; }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 700;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 12px;
+  }
+
+  /* INTRO BOX */
+  .intro-box {
+    background: var(--ink);
+    color: var(--paper);
+    border-left: 5px solid var(--gold);
+    padding: 22px 28px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0 28px;
+  }
+  .intro-box p { font-size: 16px; line-height: 1.8; }
+  .intro-box strong { color: var(--gold); }
+
+  /* DETERMINANT CARDS — big colored cards */
+  .det-card {
+    border-radius: 12px;
+    padding: 24px 26px;
+    margin-bottom: 20px;
+    border: 1.5px solid;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .det-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+  }
+  .det-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: -10px; right: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    opacity: 0.07;
+    line-height: 1;
+  }
+  .det-card.c1 { background: #eaf4ec; border-color: #a8d5b5; }
+  .det-card.c2 { background: #eaf0fb; border-color: #a0b8e8; }
+  .det-card.c3 { background: #fef9f0; border-color: #f0d89a; }
+  .det-card.c4 { background: #fdf0f0; border-color: #f0aaaa; }
+  .det-card.c5 { background: #f5f0fb; border-color: #c8a8e8; }
+  .det-card.c6 { background: #f0fafb; border-color: #a0d8e0; }
+  .det-card.c7 { background: #fffaf0; border-color: #e8c870; }
+  .det-card.c8 { background: #f8f0f8; border-color: #d8a8d8; }
+
+  .det-card .det-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .det-icon {
+    font-size: 26px;
+    min-width: 36px;
+    text-align: center;
+  }
+  .det-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .det-card.c1 h3 { color: #1e7a4e; }
+  .det-card.c2 h3 { color: #1a5276; }
+  .det-card.c3 h3 { color: #7d5a0a; }
+  .det-card.c4 h3 { color: #922b21; }
+  .det-card.c5 h3 { color: #6a0dad; }
+  .det-card.c6 h3 { color: #117a8b; }
+  .det-card.c7 h3 { color: #856404; }
+  .det-card.c8 h3 { color: #7b1f7b; }
+
+  .det-body { font-size: 14.5px; color: #333; margin-bottom: 10px; }
+
+  .effect-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .effect-chip {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .chip-up   { background: #d4edda; color: #1e7a4e; }
+  .chip-down { background: #fde8e8; color: #922b21; }
+  .chip-note { background: #e8e8e8; color: #333; }
+
+  .example-inline {
+    margin-top: 10px;
+    background: rgba(255,255,255,0.65);
+    border-left: 3px solid;
+    padding: 8px 14px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13.5px;
+    color: #444;
+    font-style: italic;
+  }
+
+  /* OVERVIEW DIAGRAM */
+  .diagram-wrap {
+    background: white;
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 28px 24px;
+    margin: 24px 0;
+    text-align: center;
+  }
+  .diagram-wrap h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  /* SHIFT DIAGRAM */
+  .shifts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 20px 0;
+  }
+  @media(max-width:580px){ .shifts-grid { grid-template-columns: 1fr; } }
+  .shift-box {
+    border-radius: 10px;
+    padding: 16px;
+    border: 1px solid;
+    text-align: center;
+  }
+  .shift-box.increase { background: #eaf4ec; border-color: #a8d5b5; }
+  .shift-box.decrease { background: #fdf0f0; border-color: #f0aaaa; }
+  .shift-box h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .shift-box.increase h4 { color: var(--green); }
+  .shift-box.decrease h4 { color: var(--red); }
+
+  /* COMPARISON TABLE */
+  .table-wrap { overflow-x: auto; margin: 20px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead { background: var(--ink); color: var(--paper); }
+  thead th {
+    padding: 12px 18px;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+  }
+  tbody tr:nth-child(even) { background: var(--light); }
+  tbody tr:nth-child(odd) { background: white; }
+  tbody td {
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--accent);
+    vertical-align: top;
+  }
+  .up { color: var(--green); font-weight: 700; }
+  .dn { color: var(--red); font-weight: 700; }
+
+  /* QUESTIONS */
+  .q-card {
+    background: white;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 22px 24px 18px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .q-card .q-num {
+    position: absolute;
+    top: -12px; left: 20px;
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 12px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+  .diff {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .diff.hard   { background: #fde8e8; color: var(--red); }
+  .diff.medium { background: #fff3cd; color: #856404; }
+  .diff.hots   { background: #e8d5f5; color: var(--purple); }
+  .diff.apply  { background: #d4edda; color: var(--green); }
+
+  .q-card p.qtext { font-size: 15px; font-weight: 500; color: var(--ink); }
+  .q-card .hint {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #666;
+    font-style: italic;
+    border-top: 1px dashed var(--accent);
+    padding-top: 8px;
+  }
+  .ans-toggle {
+    margin-top: 10px;
+    background: none;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 5px 14px;
+    font-size: 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .ans-toggle:hover { background: var(--gold); color: white; }
+  .answer {
+    display: none;
+    margin-top: 12px;
+    background: #f0f7f0;
+    border-left: 3px solid var(--green);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    font-size: 14px;
+    color: #2a4a3a;
+    line-height: 1.75;
+  }
+  .answer.open { display: block; }
+
+  /* SUMMARY */
+  .summary {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 14px;
+    padding: 32px 36px;
+    margin-top: 40px;
+  }
+  .summary h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .sum-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media(max-width:540px){ .sum-grid { grid-template-columns: 1fr; } }
+  .sum-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+  }
+  .sum-item strong { color: var(--gold); display: block; margin-bottom: 3px; font-size: 13px; }
+
+  @media(max-width:600px){
+    header, .nav { padding-left: 20px; padding-right: 20px; }
+    main { padding: 24px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">Class 11 · Economics · Microeconomics</div>
+  <h1>Determinants <span>of Demand</span></h1>
+  <p>All factors that cause the demand curve to shift — with diagrams, examples, comparison table, and challenging questions.</p>
+</header>
+
+<nav class="nav">
+  <a href="#intro" class="active">Introduction</a>
+  <a href="#determinants">All Determinants</a>
+  <a href="#diagram">Shift Diagrams</a>
+  <a href="#table">Summary Table</a>
+  <a href="#questions">Practice Q&A</a>
+</nav>
+
+<main>
+
+  <!-- SECTION 1: INTRO -->
+  <section class="section" id="intro">
+    <div class="section-label">Section 01</div>
+    <h2>What Are Determinants of Demand?</h2>
+
+    <div class="intro-box">
+      <p>The <strong>Law of Demand</strong> tells us how quantity demanded changes with price — keeping everything else constant (ceteris paribus). But in real life, other factors also change. These factors that <strong>shift the entire demand curve</strong> — causing more or less to be demanded at every price level — are called the <strong>Determinants of Demand</strong> (also called <em>factors affecting demand</em> or <em>non-price determinants</em>).</p>
+    </div>
+
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:4px;">
+      <div style="flex:1;min-width:220px;background:#eaf0fb;border:1px solid #a0b8e8;border-radius:10px;padding:16px 18px;">
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#1a5276;font-weight:700;margin-bottom:6px;">Movement Along Curve</div>
+        <p style="font-size:14px;">Due to change in own price only. Called <strong>Change in Quantity Demanded</strong>. The demand curve stays the same.</p>
+      </div>
+      <div style="flex:1;min-width:220px;background:#eaf4ec;border:1px solid #a8d5b5;border-radius:10px;padding:16px 18px;">
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#1e7a4e;font-weight:700;margin-bottom:6px;">Shift of Curve</div>
+        <p style="font-size:14px;">Due to non-price factors (determinants). Called <strong>Change in Demand</strong>. The whole curve moves left or right.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: DETERMINANTS -->
+  <section class="section" id="determinants">
+    <div class="section-label">Section 02</div>
+    <h2>The 8 Key Determinants of Demand</h2>
+
+    <!-- 1. Income -->
+    <div class="det-card c1" data-num="1">
+      <div class="det-header">
+        <div class="det-icon">💰</div>
+        <h3>1. Income of the Consumer</h3>
+      </div>
+      <p class="det-body">Income is the most important determinant. The relationship between income and demand differs based on the type of good:</p>
+      <div class="effect-row">
+        <span class="effect-chip chip-up">Normal Goods: Income ↑ → Demand ↑ (Rightward shift)</span>
+        <span class="effect-chip chip-down">Inferior Goods: Income ↑ → Demand ↓ (Leftward shift)</span>
+      </div>
+      <div class="example-inline" style="border-color:#1e7a4e;">
+        <strong>Example:</strong> When your income rises, you buy more branded clothes (normal good) but switch from cheap grain to rice/wheat — demand for jowar (inferior good) falls.
+      </div>
+    </div>
+
+    <!-- 2. Price of Related Goods -->
+    <div class="det-card c2" data-num="2">
+      <div class="det-header">
+        <div class="det-icon">🔄</div>
+        <h3>2. Prices of Related Goods</h3>
+      </div>
+      <p class="det-body">Related goods are of two types: <strong>Substitutes</strong> and <strong>Complements</strong>.</p>
+      <div style="margin:10px 0;font-size:14px;">
+        <p><strong>Substitutes (Competing Goods):</strong> Goods that can replace each other — tea &amp; coffee, Pepsi &amp; Coke. If price of substitute rises, demand for our good rises (positive cross-price relationship).</p>
+        <div class="effect-row">
+          <span class="effect-chip chip-up">Price of Substitute ↑ → Demand for Good ↑</span>
+          <span class="effect-chip chip-down">Price of Substitute ↓ → Demand for Good ↓</span>
+        </div>
+        <p style="margin-top:10px;"><strong>Complements (Joint Demand Goods):</strong> Goods used together — car &amp; petrol, pen &amp; ink, bread &amp; butter. If price of complement rises, demand for our good falls (negative cross-price relationship).</p>
+        <div class="effect-row">
+          <span class="effect-chip chip-down">Price of Complement ↑ → Demand for Good ↓</span>
+          <span class="effect-chip chip-up">Price of Complement ↓ → Demand for Good ↑</span>
+        </div>
+      </div>
+      <div class="example-inline" style="border-color:#1a5276;">
+        <strong>Example:</strong> Price of tea rises → People switch to coffee → Demand for coffee increases (rightward shift).
+      </div>
+    </div>
+
+    <!-- 3. Tastes & Preferences -->
+    <div class="det-card c3" data-num="3">
+      <div class="det-header">
+        <div class="det-icon">❤️</div>
+        <h3>3. Tastes, Preferences &amp; Fashion</h3>
+      </div>
+      <p class="det-body">Consumer tastes are shaped by habits, culture, social trends, advertising, and changing fashion. A favourable change in taste increases demand (rightward shift); an unfavourable change decreases it (leftward shift).</p>
+      <div class="effect-row">
+        <span class="effect-chip chip-up">Taste improves → Demand ↑</span>
+        <span class="effect-chip chip-down">Taste worsens → Demand ↓</span>
+      </div>
+      <div class="example-inline" style="border-color:#856404;">
+        <strong>Example:</strong> A viral social media trend for bubble tea boosts its demand dramatically — even before any price change. Conversely, a health scare about a product reduces its demand.
+      </div>
+    </div>
+
+    <!-- 4. Number of Consumers -->
+    <div class="det-card c4" data-num="4">
+      <div class="det-header">
+        <div class="det-icon">👥</div>
+        <h3>4. Size of Population / Number of Consumers</h3>
+      </div>
+      <p class="det-body">Market demand is the sum of all individual demands. A larger population means more potential buyers — at every price, total quantity demanded is higher.</p>
+      <div class="effect-row">
+        <span class="effect-chip chip-up">Population ↑ → Market Demand ↑</span>
+        <span class="effect-chip chip-down">Population ↓ → Market Demand ↓</span>
+      </div>
+      <div class="example-inline" style="border-color:#922b21;">
+        <strong>Example:</strong> India's growing population constantly increases demand for food grains, housing, and electricity — even if prices remain constant.
+      </div>
+    </div>
+
+    <!-- 5. Expectations -->
+    <div class="det-card c5" data-num="5">
+      <div class="det-header">
+        <div class="det-icon">🔮</div>
+        <h3>5. Consumer Expectations (Future Price)</h3>
+      </div>
+      <p class="det-body">If consumers expect the price of a good to rise in the future, they rush to buy more <em>now</em> — increasing current demand. If they expect prices to fall, they postpone purchases.</p>
+      <div class="effect-row">
+        <span class="effect-chip chip-up">Expected future price ↑ → Current Demand ↑</span>
+        <span class="effect-chip chip-down">Expected future price ↓ → Current Demand ↓</span>
+      </div>
+      <div class="example-inline" style="border-color:#6a0dad;">
+        <strong>Example:</strong> Before a Union Budget, if people expect petrol prices to rise, they fill up their tanks — demand for petrol spikes before the Budget announcement.
+      </div>
+    </div>
+
+    <!-- 6. Distribution of Income -->
+    <div class="det-card c6" data-num="6">
+      <div class="det-header">
+        <div class="det-icon">⚖️</div>
+        <h3>6. Distribution of Income in Society</h3>
+      </div>
+      <p class="det-body">It is not just the total income that matters, but <em>how</em> it is distributed. A more equal distribution boosts demand for common goods; high inequality boosts demand for luxury goods while reducing demand for necessities among the poor.</p>
+      <div class="effect-row">
+        <span class="effect-chip chip-up">Equal distribution → Demand for necessities ↑</span>
+        <span class="effect-chip chip-note">Unequal distribution → Luxury demand ↑, Basic good demand uneven</span>
+      </div>
+      <div class="example-inline" style="border-color:#117a8b;">
+        <strong>Example:</strong> If government transfers income to the poor (e.g., PM-KISAN scheme), demand for food, clothing, and basic goods rises in rural markets.
+      </div>
+    </div>
+
+    <!-- 7. Government Policy -->
+    <div class="det-card c7" data-num="7">
+      <div class="det-header">
+        <div class="det-icon">🏛️</div>
+        <h3>7. Government Policy (Taxes &amp; Subsidies)</h3>
+      </div>
+      <p class="det-body">Government policies affect consumers' purchasing ability and preferences. Taxes increase effective price → reduce demand. Subsidies reduce effective price → increase demand. Advertising/awareness campaigns shift tastes.</p>
+      <div class="effect-row">
+        <span class="effect-chip chip-down">Tax on good → Effective price ↑ → Demand ↓</span>
+        <span class="effect-chip chip-up">Subsidy on good → Effective price ↓ → Demand ↑</span>
+      </div>
+      <div class="example-inline" style="border-color:#856404;">
+        <strong>Example:</strong> Government subsidises LPG cylinders → Effective cost to consumer falls → Demand for LPG increases.
+      </div>
+    </div>
+
+    <!-- 8. Availability of Credit -->
+    <div class="det-card c8" data-num="8">
+      <div class="det-header">
+        <div class="det-icon">🏦</div>
+        <h3>8. Availability of Credit / Loans</h3>
+      </div>
+      <p class="det-body">Easy availability of credit (loans, EMIs, buy-now-pay-later) increases consumers' effective purchasing power — even without a rise in income — thus boosting demand for big-ticket items.</p>
+      <div class="effect-row">
+        <span class="effect-chip chip-up">Easy credit → Purchasing power ↑ → Demand ↑</span>
+        <span class="effect-chip chip-down">Tight credit / High interest → Demand ↓</span>
+      </div>
+      <div class="example-inline" style="border-color:#7b1f7b;">
+        <strong>Example:</strong> When banks offer home loans at low interest rates, demand for housing surges — even if house prices haven't fallen.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SHIFT DIAGRAMS -->
+  <section class="section" id="diagram">
+    <div class="section-label">Section 03</div>
+    <h2>Shift of the Demand Curve — Diagrams</h2>
+    <p style="margin-bottom:20px;">When determinants (non-price factors) change, the entire demand curve shifts — this is called a <strong>Change in Demand</strong>.</p>
+
+    <div class="shifts-grid">
+      <!-- Increase -->
+      <div class="shift-box increase">
+        <h4>▶ Increase in Demand (Rightward Shift)</h4>
+        <svg viewBox="0 0 260 220" width="100%">
+          <line x1="30" y1="10" x2="30" y2="200" stroke="#1a1a2e" stroke-width="2"/>
+          <line x1="20" y1="190" x2="250" y2="190" stroke="#1a1a2e" stroke-width="2"/>
+          <polygon points="30,6 26,16 34,16" fill="#1a1a2e"/>
+          <polygon points="254,190 244,186 244,194" fill="#1a1a2e"/>
+          <text x="16" y="108" font-size="11" fill="#1a1a2e" font-weight="600" transform="rotate(-90,16,108)" text-anchor="middle">Price</text>
+          <text x="240" y="205" font-size="11" fill="#1a1a2e" font-weight="600" text-anchor="middle">Qty</text>
+          <!-- D1 (old) -->
+          <polyline points="60,30 160,180" fill="none" stroke="#aaa" stroke-width="2" stroke-dasharray="5"/>
+          <text x="165" y="182" font-size="12" fill="#999">D₁</text>
+          <!-- D2 (new) -->
+          <polyline points="120,30 220,180" fill="none" stroke="#1e7a4e" stroke-width="2.5"/>
+          <text x="225" y="182" font-size="12" fill="#1e7a4e" font-weight="700">D₂</text>
+          <!-- Arrow -->
+          <defs><marker id="garr" markerWidth="7" markerHeight="7" refX="3" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1e7a4e"/></marker></defs>
+          <line x1="85" y1="110" x2="140" y2="110" stroke="#1e7a4e" stroke-width="1.8" marker-end="url(#garr)"/>
+          <text x="100" y="104" font-size="10" fill="#1e7a4e" font-weight="700">→ shifts right</text>
+        </svg>
+        <div style="font-size:13px;color:#1e7a4e;margin-top:8px;font-weight:600;">Causes: Income ↑, Substitute price ↑,<br>Favourable taste, Population ↑</div>
+      </div>
+      <!-- Decrease -->
+      <div class="shift-box decrease">
+        <h4>◀ Decrease in Demand (Leftward Shift)</h4>
+        <svg viewBox="0 0 260 220" width="100%">
+          <line x1="30" y1="10" x2="30" y2="200" stroke="#1a1a2e" stroke-width="2"/>
+          <line x1="20" y1="190" x2="250" y2="190" stroke="#1a1a2e" stroke-width="2"/>
+          <polygon points="30,6 26,16 34,16" fill="#1a1a2e"/>
+          <polygon points="254,190 244,186 244,194" fill="#1a1a2e"/>
+          <text x="16" y="108" font-size="11" fill="#1a1a2e" font-weight="600" transform="rotate(-90,16,108)" text-anchor="middle">Price</text>
+          <text x="240" y="205" font-size="11" fill="#1a1a2e" font-weight="600" text-anchor="middle">Qty</text>
+          <!-- D1 (old) -->
+          <polyline points="120,30 220,180" fill="none" stroke="#aaa" stroke-width="2" stroke-dasharray="5"/>
+          <text x="225" y="182" font-size="12" fill="#999">D₁</text>
+          <!-- D2 (new) -->
+          <polyline points="60,30 160,180" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+          <text x="161" y="182" font-size="12" fill="#c0392b" font-weight="700">D₂</text>
+          <!-- Arrow -->
+          <defs><marker id="rarr" markerWidth="7" markerHeight="7" refX="3" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#c0392b"/></marker></defs>
+          <line x1="165" y1="110" x2="110" y2="110" stroke="#c0392b" stroke-width="1.8" marker-end="url(#rarr)"/>
+          <text x="108" y="104" font-size="10" fill="#c0392b" font-weight="700">← shifts left</text>
+        </svg>
+        <div style="font-size:13px;color:#c0392b;margin-top:8px;font-weight:600;">Causes: Income ↓, Substitute price ↓,<br>Unfavourable taste, Population ↓</div>
+      </div>
+    </div>
+
+    <!-- Combined 3-curve diagram -->
+    <div class="diagram-wrap">
+      <h3>📊 Complete Shift Diagram — D₁, D₂ and D₃</h3>
+      <svg viewBox="0 0 500 320" width="100%" style="max-width:500px;">
+        <line x1="60" y1="15" x2="60" y2="295" stroke="#1a1a2e" stroke-width="2.5"/>
+        <line x1="50" y1="285" x2="480" y2="285" stroke="#1a1a2e" stroke-width="2.5"/>
+        <polygon points="60,11 55,22 65,22" fill="#1a1a2e"/>
+        <polygon points="484,285 473,280 473,290" fill="#1a1a2e"/>
+        <!-- Grid -->
+        <line x1="60" y1="80"  x2="480" y2="80"  stroke="#eee" stroke-dasharray="4"/>
+        <line x1="60" y1="160" x2="480" y2="160" stroke="#eee" stroke-dasharray="4"/>
+        <line x1="60" y1="220" x2="480" y2="220" stroke="#eee" stroke-dasharray="4"/>
+        <line x1="150" y1="15" x2="150" y2="285" stroke="#eee" stroke-dasharray="4"/>
+        <line x1="260" y1="15" x2="260" y2="285" stroke="#eee" stroke-dasharray="4"/>
+        <line x1="370" y1="15" x2="370" y2="285" stroke="#eee" stroke-dasharray="4"/>
+        <!-- Axis labels -->
+        <text x="22" y="158" font-size="12" fill="#1a1a2e" font-weight="600" transform="rotate(-90,22,158)" text-anchor="middle">Price (₹)</text>
+        <text x="465" y="305" font-size="12" fill="#1a1a2e" font-weight="600" text-anchor="middle">Quantity →</text>
+        <!-- D1 (decrease) -->
+        <polyline points="90,40 210,280" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+        <text x="215" y="282" font-size="13" fill="#c0392b" font-weight="800">D₁</text>
+        <!-- D2 (original) -->
+        <polyline points="195,40 315,280" fill="none" stroke="#1a1a2e" stroke-width="3"/>
+        <text x="320" y="282" font-size="13" fill="#1a1a2e" font-weight="800">D₂</text>
+        <!-- D3 (increase) -->
+        <polyline points="305,40 425,280" fill="none" stroke="#1e7a4e" stroke-width="2.5"/>
+        <text x="430" y="282" font-size="13" fill="#1e7a4e" font-weight="800">D₃</text>
+        <!-- Arrows -->
+        <defs>
+          <marker id="a1" markerWidth="7" markerHeight="7" refX="3" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#c0392b"/></marker>
+          <marker id="a2" markerWidth="7" markerHeight="7" refX="3" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1e7a4e"/></marker>
+        </defs>
+        <line x1="152" y1="155" x2="195" y2="155" stroke="#c0392b" stroke-width="1.5" marker-end="url(#a1)"/>
+        <line x1="258" y1="145" x2="305" y2="145" stroke="#1e7a4e" stroke-width="1.5" marker-end="url(#a2)"/>
+        <text x="90" y="152" font-size="10" fill="#c0392b" font-weight="700">← Decrease</text>
+        <text x="262" y="140" font-size="10" fill="#1e7a4e" font-weight="700">Increase →</text>
+        <!-- Labels top -->
+        <text x="85" y="30"  font-size="11" fill="#c0392b">Leftward</text>
+        <text x="85" y="42"  font-size="11" fill="#c0392b">shift</text>
+        <text x="395" y="30" font-size="11" fill="#1e7a4e">Rightward</text>
+        <text x="400" y="42" font-size="11" fill="#1e7a4e">shift</text>
+      </svg>
+      <p style="font-size:13px;color:#555;margin-top:12px;"><strong>D₂</strong> = Original demand curve &nbsp;|&nbsp; <strong>D₃</strong> = Increase in demand (rightward) &nbsp;|&nbsp; <strong>D₁</strong> = Decrease in demand (leftward)</p>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SUMMARY TABLE -->
+  <section class="section" id="table">
+    <div class="section-label">Section 04</div>
+    <h2>Quick Reference Summary Table</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Determinant</th>
+            <th>Change</th>
+            <th>Effect on Demand</th>
+            <th>Curve Shift</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Income (Normal Good)</td><td>Income ↑</td><td class="up">Demand ↑</td><td class="up">Rightward →</td></tr>
+          <tr><td>1</td><td>Income (Inferior Good)</td><td>Income ↑</td><td class="dn">Demand ↓</td><td class="dn">Leftward ←</td></tr>
+          <tr><td>2</td><td>Price of Substitute</td><td>Price ↑</td><td class="up">Demand ↑</td><td class="up">Rightward →</td></tr>
+          <tr><td>2</td><td>Price of Complement</td><td>Price ↑</td><td class="dn">Demand ↓</td><td class="dn">Leftward ←</td></tr>
+          <tr><td>3</td><td>Taste / Preference</td><td>Favourable</td><td class="up">Demand ↑</td><td class="up">Rightward →</td></tr>
+          <tr><td>4</td><td>Population / No. of Buyers</td><td>Population ↑</td><td class="up">Market Demand ↑</td><td class="up">Rightward →</td></tr>
+          <tr><td>5</td><td>Future Price Expectation</td><td>Expect price ↑</td><td class="up">Current Demand ↑</td><td class="up">Rightward →</td></tr>
+          <tr><td>6</td><td>Income Distribution</td><td>More equal</td><td class="up">Necessity Demand ↑</td><td class="up">Rightward →</td></tr>
+          <tr><td>7</td><td>Government: Subsidy</td><td>Subsidy given</td><td class="up">Demand ↑</td><td class="up">Rightward →</td></tr>
+          <tr><td>7</td><td>Government: Tax</td><td>Tax imposed</td><td class="dn">Demand ↓</td><td class="dn">Leftward ←</td></tr>
+          <tr><td>8</td><td>Credit / Loans</td><td>Easy credit</td><td class="up">Demand ↑</td><td class="up">Rightward →</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 5: QUESTIONS -->
+  <section class="section" id="questions">
+    <div class="section-label">Section 05</div>
+    <h2>Practice Questions (Difficult &amp; HOTS)</h2>
+    <p style="margin-bottom:24px;">These questions require deep application of determinants — not just memory. Click <em>Show Answer</em> to reveal explanations.</p>
+
+    <!-- Q1 -->
+    <div class="q-card">
+      <div class="q-num">Q. 01</div>
+      <span class="diff hots">HOTS</span>
+      <p class="qtext">The price of tea remains unchanged, yet its demand falls sharply. Identify and explain which determinant(s) of demand could cause this, and show the effect on the demand curve.</p>
+      <div class="hint">💡 Hint: Think about substitutes and tastes — what if coffee prices fell, or a health report criticized tea?</div>
+      <button class="ans-toggle" onclick="toggleAns(this)">Show Answer</button>
+      <div class="answer">
+        Even without a price change, demand for tea can fall due to non-price determinants:<br><br>
+        <strong>(i) Price of Substitute Falls:</strong> If the price of coffee falls sharply, consumers switch from tea to coffee. This reduces demand for tea — leftward shift of tea's demand curve.<br><br>
+        <strong>(ii) Change in Taste/Preference:</strong> If a health report reveals that excessive tea consumption is harmful, consumer preference shifts away from tea — demand falls, leftward shift.<br><br>
+        <strong>(iii) Fall in Income (if tea is a normal good for some):</strong> A fall in consumer income reduces purchasing power, reducing tea demand.<br><br>
+        In all these cases, it is a <strong>Change in Demand</strong> (entire curve shifts leftward), not a change in quantity demanded (which requires a price change). The demand curve shifts from D₁ → D₂ (leftward).
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card">
+      <div class="q-num">Q. 02</div>
+      <span class="diff hard">Hard</span>
+      <p class="qtext">Differentiate between substitutes and complementary goods with two examples each. How does a change in the price of each affect the demand for the related good? Use cross-price elasticity of demand in your answer.</p>
+      <div class="hint">💡 Hint: Cross-price elasticity is positive for substitutes and negative for complements.</div>
+      <button class="ans-toggle" onclick="toggleAns(this)">Show Answer</button>
+      <div class="answer">
+        <strong>Substitutes:</strong> Goods that can replace each other — Pepsi &amp; Coke, tea &amp; coffee.<br>
+        If price of Pepsi rises → Demand for Coke rises (rightward shift). The relationship is <em>positive</em>.<br>
+        Cross-price elasticity of demand (XED) = % change in Qty demanded of Good A / % change in Price of Good B → <strong>XED &gt; 0 for substitutes.</strong><br><br>
+        <strong>Complementary Goods:</strong> Used together — car &amp; petrol, pen &amp; ink.<br>
+        If price of petrol rises → Demand for cars falls (leftward shift). The relationship is <em>negative</em>.<br>
+        <strong>XED &lt; 0 for complements.</strong><br><br>
+        Key insight: The stronger the complementary/substitute relationship, the larger the absolute value of XED.
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card">
+      <div class="q-num">Q. 03</div>
+      <span class="diff hots">HOTS</span>
+      <p class="qtext">"Rise in income always leads to a rise in demand." Do you agree? Explain with reference to normal goods, inferior goods, and necessities. Use appropriate diagrams in your answer.</p>
+      <button class="ans-toggle" onclick="toggleAns(this)">Show Answer</button>
+      <div class="answer">
+        <strong>No, this statement is not always true.</strong> The effect of income on demand depends on the type of good:<br><br>
+        <strong>(i) Normal Goods:</strong> Income ↑ → Demand ↑ (rightward shift). Examples: branded clothes, electronics, restaurants. The income-demand relationship is positive. Demand curve shifts right.<br><br>
+        <strong>(ii) Inferior Goods:</strong> Income ↑ → Demand ↓ (leftward shift). When income rises, consumers upgrade to better substitutes. E.g., demand for public buses falls as people buy cars; demand for coarse grains falls as people shift to refined flour. The income-demand relationship is negative.<br><br>
+        <strong>(iii) Necessities:</strong> Demand is relatively unresponsive to income changes. Whether income rises or falls, people need the same amount of salt, basic food, medicine. The demand curve barely shifts.<br><br>
+        <strong>Conclusion:</strong> The statement holds only for normal goods. For inferior goods, the opposite is true. For necessities, income changes have minimal effect.
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card">
+      <div class="q-num">Q. 04</div>
+      <span class="diff apply">Application</span>
+      <p class="qtext">During COVID-19, demand for masks and sanitizers rose sharply even before any government order made them mandatory. Using the determinants of demand, explain all the factors responsible for this sudden increase.</p>
+      <button class="ans-toggle" onclick="toggleAns(this)">Show Answer</button>
+      <div class="answer">
+        Multiple determinants drove demand simultaneously:<br><br>
+        <strong>(i) Change in Tastes/Preferences:</strong> Fear of disease drastically changed consumer preferences — masks and sanitizers became perceived as necessities overnight.<br><br>
+        <strong>(ii) Consumer Expectations:</strong> Expectation of future shortages and price rises led to panic buying and stockpiling — current demand surged.<br><br>
+        <strong>(iii) Number of Consumers:</strong> The pandemic was global — billions of new buyers who had never purchased masks before suddenly entered the market, massively increasing market demand.<br><br>
+        <strong>(iv) Government Policy/Awareness:</strong> Health advisories, media campaigns, and WHO recommendations shifted consumer preferences strongly towards these goods.<br><br>
+        All these caused a <strong>rightward shift of the demand curve</strong> for masks and sanitizers — a Change in Demand — independent of price changes.
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card">
+      <div class="q-num">Q. 05</div>
+      <span class="diff hard">Hard</span>
+      <p class="qtext">A government announces a large cash transfer to poor households. Analyse the impact of this policy on the demand for (a) rice, (b) jowar, and (c) smartphones. Justify your answer with the relevant determinant of demand.</p>
+      <button class="ans-toggle" onclick="toggleAns(this)">Show Answer</button>
+      <div class="answer">
+        The cash transfer increases the income of poor households. The effect depends on whether the good is normal or inferior:<br><br>
+        <strong>(a) Rice (Normal good for the poor):</strong> Income ↑ → Demand for rice ↑. Poor households can now afford better quality/more rice. Demand curve shifts rightward.<br><br>
+        <strong>(b) Jowar/Coarse grain (Inferior good):</strong> Income ↑ → Demand for jowar ↓. As their income rises, poor households switch from coarse grains to better alternatives (rice, wheat). Demand curve shifts leftward.<br><br>
+        <strong>(c) Smartphones (Normal/Luxury good):</strong> Income ↑ → Demand for smartphones ↑. With more money, previously unaffordable smartphones become accessible. New consumers enter the market — rightward shift. However, since the income rise is modest (cash transfer is limited), the demand effect may be smaller than for basic goods.<br><br>
+        <strong>Determinant involved:</strong> Income of the consumer — the most critical non-price determinant.
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card">
+      <div class="q-num">Q. 06</div>
+      <span class="diff hots">HOTS</span>
+      <p class="qtext">"Advertising does not change the price of a good, yet it increases its demand." Using the determinants of demand, explain how advertising works economically. Can advertising ever reduce demand? Give an example.</p>
+      <button class="ans-toggle" onclick="toggleAns(this)">Show Answer</button>
+      <div class="answer">
+        <strong>How advertising increases demand:</strong><br>
+        Advertising works through the determinant of <em>tastes and preferences</em>. It creates awareness, builds brand image, and shifts consumer preference in favour of the product — even without any price change. This causes a <strong>rightward shift of the demand curve</strong>. Advertising can also create expectations (e.g., "limited edition — buy now!") which further boosts demand through the expectations determinant.<br><br>
+        <strong>Can advertising reduce demand?</strong> Yes — this is called <em>negative advertising</em> or <em>de-marketing</em>:<br>
+        — Government anti-tobacco campaigns reduce demand for cigarettes by making them socially undesirable.<br>
+        — Statutory health warnings on alcohol/junk food shift consumer preferences away from these goods — leftward shift of demand curve.<br>
+        — A competitor's comparative advertising that highlights flaws in a rival product can reduce demand for that rival.<br><br>
+        <strong>Conclusion:</strong> Advertising is a powerful non-price determinant that directly influences tastes, preferences, and expectations.
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card">
+      <div class="q-num">Q. 07</div>
+      <span class="diff hard">Hard</span>
+      <p class="qtext">Distinguish between 'Change in Demand' and 'Change in Quantity Demanded' with examples and diagrams. Which of these is caused by the determinants of demand, and why?</p>
+      <div class="hint">💡 Hint: One is a movement along the curve; the other is a shift of the entire curve.</div>
+      <button class="ans-toggle" onclick="toggleAns(this)">Show Answer</button>
+      <div class="answer">
+        <strong>Change in Quantity Demanded:</strong><br>
+        — Caused by: Change in the <em>own price</em> of the good (only).<br>
+        — Shown as: Movement along the same demand curve (upward = contraction; downward = expansion).<br>
+        — Example: Price of apples falls from ₹100 to ₹60/kg → Quantity demanded rises from 2 kg to 4 kg. The demand curve is unchanged.<br><br>
+        <strong>Change in Demand:</strong><br>
+        — Caused by: Change in non-price factors (determinants) — income, tastes, related goods' prices, etc.<br>
+        — Shown as: Shift of the entire demand curve — rightward (increase) or leftward (decrease).<br>
+        — Example: Consumer's income rises → At every price level, they now demand more apples → Entire demand curve shifts rightward.<br><br>
+        <strong>Which is caused by determinants?</strong> → <em>Change in Demand</em> is caused by determinants. The determinants of demand are all the non-price factors. When any one of them changes, it shifts the entire demand curve, not just one point on it. The Law of Demand governs <em>change in quantity demanded</em>; the determinants govern <em>change in demand</em>.
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SUMMARY -->
+  <div class="summary">
+    <h3>📋 Quick Revision — All Determinants at a Glance</h3>
+    <div class="sum-grid">
+      <div class="sum-item"><strong>1. Income</strong>Normal good: ↑income → ↑demand | Inferior: ↑income → ↓demand</div>
+      <div class="sum-item"><strong>2. Related Goods</strong>Substitute price ↑ → demand ↑ | Complement price ↑ → demand ↓</div>
+      <div class="sum-item"><strong>3. Tastes & Preferences</strong>Favourable change → rightward shift | Unfavourable → leftward shift</div>
+      <div class="sum-item"><strong>4. Population</strong>More buyers → market demand ↑ (rightward shift)</div>
+      <div class="sum-item"><strong>5. Expectations</strong>Future price expected to rise → current demand ↑</div>
+      <div class="sum-item"><strong>6. Income Distribution</strong>More equal distribution → ↑demand for basic goods</div>
+      <div class="sum-item"><strong>7. Govt. Policy</strong>Subsidy → demand ↑ | Tax → demand ↓</div>
+      <div class="sum-item"><strong>8. Credit Availability</strong>Easy credit → purchasing power ↑ → demand ↑</div>
+    </div>
+    <div style="margin-top:20px;padding:14px 18px;background:rgba(201,153,58,0.15);border-radius:8px;border-left:4px solid var(--gold);">
+      <p style="font-size:14px;color:var(--paper);"><strong style="color:var(--gold);">Key Rule:</strong> All determinants cause a <em>Change in Demand</em> (shift of curve), NOT a change in quantity demanded (which is only caused by own price change). Determinants = Non-price factors = Shift factors.</p>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  function toggleAns(btn) {
+    const ans = btn.nextElementSibling;
+    ans.classList.toggle('open');
+    btn.textContent = ans.classList.contains('open') ? 'Hide Answer' : 'Show Answer';
+  }
+  document.querySelectorAll('.nav a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelectorAll('.nav a').forEach(x => x.classList.remove('active'));
+      a.classList.add('active');
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
